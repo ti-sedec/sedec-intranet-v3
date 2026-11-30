@@ -12,6 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "exibirNoPortal": {
+      "type": "boolean",
+      "default": false
+    },
     "title": {
       "type": "string"
     },
