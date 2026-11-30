@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { ArticleCard } from "@/src/components/ArticleCard";
 import Pagination from "@/src/components/Pagination";
 import { Reveal } from "@/src/components/motion/Reveal";
-import { stagger } from "@/src/lib/motion";
 import { getLatestArticles } from "@/src/app/actions";
 import type { Article } from "@/src/types/strapi";
 
@@ -13,7 +12,7 @@ interface LatestNewsSectionProps {
   initialPage: number;
   initialPageCount: number;
   pageSize: number;
-  excludeId: number;
+  excludeIds: number[];
 }
 
 export function LatestNewsSection({
@@ -21,7 +20,7 @@ export function LatestNewsSection({
   initialPage,
   initialPageCount,
   pageSize,
-  excludeId,
+  excludeIds,
 }: LatestNewsSectionProps) {
   const [articles, setArticles] = useState(initialArticles);
   const [page, setPage] = useState(initialPage);
@@ -30,7 +29,7 @@ export function LatestNewsSection({
 
   const handlePageChange = (newPage: number) => {
     startTransition(async () => {
-      const { data, meta } = await getLatestArticles(newPage, excludeId, pageSize);
+      const { data, meta } = await getLatestArticles(newPage, excludeIds, pageSize);
       setArticles(data);
       setPageCount(meta.pagination.pageCount);
       setPage(newPage);
@@ -51,8 +50,8 @@ export function LatestNewsSection({
         className={`grid gap-6.5 transition-opacity ${isPending ? "opacity-50" : ""}`}
         style={{ gridTemplateColumns: "repeat(auto-fill, minmax(248px, 1fr))" }}
       >
-        {articles.map((a, i) => (
-          <Reveal key={`${page}-${a.id}`} delay={stagger(i, 0.07)} className="min-w-0">
+        {articles.map((a) => (
+          <Reveal key={`${page}-${a.id}`} className="min-w-0">
             <ArticleCard article={a} variant="grid" />
           </Reveal>
         ))}

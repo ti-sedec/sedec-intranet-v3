@@ -29,7 +29,7 @@ export function WhatsAppGroupCard({ qrcode, url }: { qrcode: StrapiImage | null;
           <span className="flex-none w-5 h-5 rounded-full bg-[#25D366] text-white flex items-center justify-center">
             <WhatsAppLogo className="w-3 h-3" />
           </span>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#128C7E]">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f6b61]">
             WhatsApp
           </span>
         </span>

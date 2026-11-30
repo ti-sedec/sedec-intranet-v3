@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { fetchAbout, fetchArticles, fetchAniversariantesDoMes } from "@/src/lib/strapi";
+import { fetchAbout, fetchAboutVisible, fetchArticles, fetchAniversariantesDoMes, orFallback } from "@/src/lib/strapi";
 import { Blocks } from "@/src/components/Blocks";
 import { DetailHeader } from "@/src/components/DetailHeader";
 import { FeaturedArticlesAside } from "@/src/components/FeaturedArticlesAside";
@@ -13,9 +13,14 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function SobrePage() {
-  const [about, { data: articles }, birthdays] = await Promise.all([
+  // A página fica escondida (404) até a equipe marcar "Exibir no portal" no Strapi.
+  if (!(await fetchAboutVisible())) {
+    notFound();
+  }
+
+  const [about, articles, birthdays] = await Promise.all([
     fetchAbout(),
-    fetchArticles({ page: 1, pageSize: 3 }),
+    orFallback(fetchArticles({ page: 1, pageSize: 3 }).then((r) => r.data), []),
     fetchAniversariantesDoMes(),
   ]);
 
@@ -24,12 +29,11 @@ export default async function SobrePage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col">
+    <main className="flex-1 flex flex-col">
       <article className="flex-1">
         <DetailHeader
           backHref="/"
-          backLabel="Home"
-          kicker="Institucional"
+          backLabel="Início"
           title={about.title || "Sobre a SEDEC"}
           dek="Missão, visão e valores da Secretaria de Estado de Desenvolvimento Econômico de Mato Grosso."
         />
@@ -51,6 +55,6 @@ export default async function SobrePage() {
           </aside>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

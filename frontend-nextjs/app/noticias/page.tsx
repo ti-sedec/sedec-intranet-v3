@@ -2,7 +2,6 @@ import { PageHeading } from "@/src/components/PageHeading";
 import { CategoryPills } from "@/src/components/CategoryPills";
 import { ArticleCard } from "@/src/components/ArticleCard";
 import { Reveal } from "@/src/components/motion/Reveal";
-import { stagger } from "@/src/lib/motion";
 import Pagination from "@/src/components/Pagination";
 import { fetchArticles, fetchCategories } from "@/src/lib/strapi";
 
@@ -32,7 +31,6 @@ export default async function NoticiasPage({
 
       <section className="max-w-[1280px] mx-auto w-full px-6 pt-11 pb-18 flex-1">
         <PageHeading
-          kicker="Arquivo"
           title="Notícias e comunicados"
           dek="Tudo que foi publicado pela comunicação interna da SEDEC."
         />
@@ -46,8 +44,8 @@ export default async function NoticiasPage({
         ) : (
           <div className="flex flex-col">
             {articles.map((article, i) => (
-              <Reveal key={article.id} delay={stagger(i, 0.05)}>
-                <ArticleCard article={article} variant="row" />
+              <Reveal key={article.id}>
+                <ArticleCard article={article} variant="row" headingLevel={2} priority={i < 2} />
               </Reveal>
             ))}
           </div>

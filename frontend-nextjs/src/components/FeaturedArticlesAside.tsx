@@ -23,7 +23,7 @@ export function FeaturedArticlesAside({ articles }: { articles: Article[] }) {
       )}
       <Link
         href="/noticias"
-        className="no-underline mt-3 inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.1em]"
+        className="no-underline mt-1 inline-flex items-center min-h-11 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]"
         style={{ color: "var(--color-link)" }}
       >
         Ver todas →

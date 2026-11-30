@@ -3,8 +3,8 @@ import { PageHeading } from "@/src/components/PageHeading";
 import { fetchGlobal } from "@/src/lib/strapi";
 
 export const metadata = {
-  title: "Eventos | SEDEC.NEWS",
-  description: "Acompanhe os próximos eventos da Secretaria de Desenvolvimento Econômico.",
+  title: "Agenda | SEDEC.NEWS",
+  description: "Reuniões executivas, workshops e eventos da Secretaria de Desenvolvimento Econômico.",
 };
 
 export const dynamic = "force-dynamic";
@@ -23,9 +23,20 @@ function CalendarSkeleton() {
   );
 }
 
+/** O embed do Google Agenda abre no idioma do navegador/conta; o portal é em português. */
+function withPortuguese(url: string): string {
+  try {
+    const u = new URL(url);
+    if (u.hostname.endsWith("google.com") && !u.searchParams.has("hl")) u.searchParams.set("hl", "pt_BR");
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 async function CalendarWidget() {
   const global = await fetchGlobal();
-  const agendaUrl = global?.agendaUrl;
+  const agendaUrl = global?.agendaUrl ? withPortuguese(global.agendaUrl) : null;
 
   if (!agendaUrl) {
     return (
@@ -57,15 +68,32 @@ async function CalendarWidget() {
   );
 }
 
+/**
+ * O calendário é um iframe do Google: em redes com proxy ou bloqueio de conteúdo
+ * de terceiros ele pode aparecer vazio, e o navegador não avisa. O link abaixo
+ * garante um caminho até a agenda.
+ */
+async function AgendaFallbackLink() {
+  const global = await fetchGlobal();
+  if (!global?.agendaUrl) return null;
+  return (
+    <p className="text-sm text-[var(--color-muted)] mt-3 mb-0">
+      O calendário não apareceu? Algumas redes bloqueiam conteúdo do Google.{" "}
+      <a href={withPortuguese(global.agendaUrl)} target="_blank" rel="noopener noreferrer" className="font-semibold">
+        Abrir a agenda em nova aba ↗
+      </a>
+    </p>
+  );
+}
+
 export default function EventosPage() {
   return (
     <main className="flex-1 flex flex-col">
 
       <section className="max-w-[1280px] mx-auto w-full px-6 pt-11 pb-8">
         <PageHeading
-          kicker="Agenda"
-          title="Eventos"
-          dek="Acompanhe a agenda, reuniões executivas e workshops da Secretaria de Desenvolvimento Econômico."
+          title="Agenda"
+          dek="Reuniões executivas, workshops e eventos da Secretaria de Desenvolvimento Econômico."
         />
       </section>
 
@@ -75,6 +103,7 @@ export default function EventosPage() {
             <CalendarWidget />
           </Suspense>
         </div>
+        <AgendaFallbackLink />
       </div>
 
     </main>

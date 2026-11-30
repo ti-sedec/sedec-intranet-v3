@@ -27,7 +27,11 @@ export default function Pagination({
 
   const renderNav = (page: number, disabled: boolean, label: string) => {
     if (disabled) {
-      return <span className={`${buttonClass} opacity-40 pointer-events-none`}>{label}</span>;
+      return (
+        <span aria-disabled="true" className={`${buttonClass} opacity-40 pointer-events-none`}>
+          {label}
+        </span>
+      );
     }
 
     if (onPageChange) {

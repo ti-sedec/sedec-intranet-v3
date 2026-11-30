@@ -16,7 +16,7 @@ export function CoverPlaceholder({
           "repeating-linear-gradient(135deg, #e8e4db 0 12px, #f1eee7 12px 24px)",
       }}
     >
-      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-faint-2)] px-3 text-center">
+      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-faint-2)] px-3 text-center">
         {label}
       </span>
     </div>

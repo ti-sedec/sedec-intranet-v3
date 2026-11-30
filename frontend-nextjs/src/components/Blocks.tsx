@@ -2,7 +2,10 @@ import { ArticleBlock } from '@/src/types/strapi';
 import { RichText } from './blocks/RichText';
 import { Quote } from './blocks/Quote';
 import { MediaBlock } from './blocks/MediaBlock';
-import { SliderBlock } from './blocks/SliderBlock';
+import dynamic from 'next/dynamic';
+
+// Swiper (JS + CSS) só é baixado nas páginas que têm galeria.
+const SliderBlock = dynamic(() => import('./blocks/SliderBlock').then((m) => m.SliderBlock));
 
 export function Blocks({ blocks }: { blocks: ArticleBlock[] }) {
   if (!blocks || blocks.length === 0) return null;

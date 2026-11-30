@@ -30,7 +30,7 @@ const REFLECTION_H = 28;
 const MAX_ADDRESS_LINES = 3;
 
 const INPUT_CLASS =
-  "w-full px-3 py-2.5 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-accent)]";
+  "w-full px-3 py-2.5 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:border-[var(--color-ink)]";
 
 type Fields = { name: string; role: string; phone: string; address: string };
 
@@ -278,7 +278,7 @@ export default function EmailSignatureGenerator() {
               <button
                 type="button"
                 onClick={() => setFields((f) => ({ ...f, address: DEFAULT_ADDRESS }))}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-accent)]"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-accent-strong)]"
               >
                 <RotateCcw size={12} /> Restaurar padrão
               </button>
@@ -296,7 +296,7 @@ export default function EmailSignatureGenerator() {
         </div>
       </div>
 
-      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] border-t-2 border-t-[var(--color-accent)] rounded p-6">
+      <div className="bg-[var(--color-surface)] border border-[var(--color-border-strong)] rounded p-6">
         <div className="overflow-x-auto bg-white border border-[var(--color-border)] rounded p-4">
           <canvas ref={canvasRef} className="block h-auto" style={{ width: W, maxWidth: "100%" }} aria-label="Prévia da assinatura de e-mail" />
         </div>

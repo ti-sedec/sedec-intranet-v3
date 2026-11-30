@@ -7,7 +7,7 @@ import { Download } from "lucide-react";
 type Mode = "url" | "contact";
 
 const INPUT_CLASS =
-  "w-full px-3 py-2.5 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-accent)]";
+  "w-full px-3 py-2.5 rounded border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:border-[var(--color-ink)]";
 
 const escapeVCard = (v: string) =>
   v.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/;/g, "\;").replace(/,/g, "\\,");
@@ -77,11 +77,12 @@ export default function QRCodeGenerator() {
   const tab = (m: Mode, label: string) => (
     <button
       type="button"
+      aria-pressed={mode === m}
       onClick={() => setMode(m)}
       className={`px-4 py-2.5 rounded text-sm font-semibold ${
         mode === m
           ? "bg-[var(--color-ink)] text-white"
-          : "text-[var(--color-ink)] hover:bg-[#ebe7df]"
+          : "text-[var(--color-ink)] hover:bg-[var(--color-hover)]"
       }`}
     >
       {label}
@@ -91,7 +92,7 @@ export default function QRCodeGenerator() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
       <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded p-6">
-        <div className="flex gap-2 mb-6">
+        <div role="group" aria-label="Tipo de QR Code" className="flex gap-2 mb-6">
           {tab("url", "URL")}
           {tab("contact", "Contato telefônico")}
         </div>
@@ -144,7 +145,7 @@ export default function QRCodeGenerator() {
         )}
       </div>
 
-      <aside className="bg-[var(--color-surface)] border border-[var(--color-border)] border-t-2 border-t-[var(--color-accent)] rounded p-6 flex flex-col items-center gap-4">
+      <aside className="bg-[var(--color-surface)] border border-[var(--color-border-strong)] rounded p-6 flex flex-col items-center gap-4">
         <div className="w-full aspect-square grid place-items-center bg-white border border-[var(--color-border)] rounded">
           {png ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -170,7 +171,7 @@ export default function QRCodeGenerator() {
             type="button"
             onClick={downloadSvg}
             disabled={!png}
-            className="flex-1 inline-flex items-center justify-center gap-2 border border-[var(--color-ink)] text-[var(--color-ink)] px-4 py-2.5 rounded text-[13px] font-semibold hover:bg-[#ebe7df] disabled:opacity-40 disabled:pointer-events-none"
+            className="flex-1 inline-flex items-center justify-center gap-2 border border-[var(--color-ink)] text-[var(--color-ink)] px-4 py-2.5 rounded text-[13px] font-semibold hover:bg-[var(--color-hover)] disabled:opacity-40 disabled:pointer-events-none"
           >
             <Download size={14} /> SVG
           </button>

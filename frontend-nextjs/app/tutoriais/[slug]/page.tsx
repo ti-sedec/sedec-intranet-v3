@@ -30,7 +30,7 @@ export default async function TutorialPage({ params }: { params: Promise<{ slug:
   const index = headings(tutorial.conteudo);
 
   return (
-    <div className="flex-1 flex flex-col">
+    <main className="flex-1 flex flex-col">
       <article className="flex-1">
         <DetailHeader
           backHref="/tutoriais"
@@ -40,9 +40,9 @@ export default async function TutorialPage({ params }: { params: Promise<{ slug:
           dek={tutorial.descricao}
         />
 
-        <div className="max-w-[1120px] mx-auto px-6 pt-11 pb-6 flex flex-wrap gap-11 items-start">
+        <div className="max-w-[1280px] mx-auto px-6 pt-11 pb-6 grid gap-10 items-start lg:grid-cols-[240px_minmax(0,720px)]">
           <TutorialIndex items={index} />
-          <div className="flex-[3_1_420px] min-w-0 max-w-[720px]">
+          <div className="min-w-0">
             {tutorial.conteudo && tutorial.conteudo.length > 0 ? (
               <Blocks blocks={tutorial.conteudo} />
             ) : (
@@ -50,12 +50,12 @@ export default async function TutorialPage({ params }: { params: Promise<{ slug:
                 Nenhum conteúdo disponível para este tutorial.
               </div>
             )}
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] mt-8" style={{ color: "var(--color-accent-strong)" }}>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] mt-8" style={{ color: "var(--color-accent-strong)" }}>
               {readingTime(tutorial.conteudo)} de leitura
             </p>
           </div>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

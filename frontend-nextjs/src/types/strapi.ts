@@ -123,6 +123,7 @@ export interface Aniversariante {
 }
 
 export interface About {
+  exibirNoPortal?: boolean | null;
   id: number;
   documentId: string;
   title: string;

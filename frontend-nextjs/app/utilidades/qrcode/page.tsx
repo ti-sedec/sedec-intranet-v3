@@ -14,7 +14,6 @@ export default function QRCodePage() {
 
       <section className="max-w-[1280px] mx-auto w-full px-6 pt-11 pb-18 flex-1">
         <PageHeading
-          kicker="Utilidades"
           title="Gerador de QR Code"
           dek="Gere um QR Code a partir de uma URL ou de um contato telefônico. Tudo é feito no seu navegador, nada é enviado a servidores."
         />

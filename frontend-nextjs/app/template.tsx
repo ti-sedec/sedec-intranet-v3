@@ -20,7 +20,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      className="flex-1 flex flex-col"
+      id="conteudo"
+      tabIndex={-1}
+      className="flex-1 flex flex-col outline-none"
       initial={animate ? { opacity: 0, y: 10 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}

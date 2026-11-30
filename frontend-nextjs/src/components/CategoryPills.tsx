@@ -26,13 +26,14 @@ export function CategoryPills({ categories }: { categories: Category[] }) {
   ];
 
   return (
-    <div className="flex gap-2 flex-wrap pb-5 border-b border-[var(--color-border-strong)] mb-8">
+    <div role="group" aria-label="Filtrar por categoria" className="flex gap-2 flex-wrap pb-5 border-b border-[var(--color-border-strong)] mb-8">
       {pills.map((pill) => {
         const isActive = active === pill.slug || (!active && pill.slug === null);
         return (
           <button
             key={pill.label}
             type="button"
+            aria-pressed={isActive}
             onClick={() => select(pill.slug)}
             className={`font-mono text-[11px] font-semibold uppercase tracking-[0.08em] px-4 py-2 rounded-full border ${
               isActive

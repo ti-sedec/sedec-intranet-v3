@@ -13,7 +13,8 @@ export function DetailHeader({
 }: {
   backHref: string;
   backLabel: string;
-  kicker: string;
+  /** Classificação que o título não diz sozinho (categoria, grupo). Omita quando não houver. */
+  kicker?: string;
   title: string;
   dek?: string;
   meta?: { authorInitials: string; author: string; date: string; read: string };
@@ -23,7 +24,7 @@ export function DetailHeader({
   const backLink = (
     <Link
       href={backHref}
-      className="no-underline font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-faint)] hover:text-[var(--color-accent)]"
+      className="no-underline inline-flex items-center min-h-11 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-faint)] hover:text-[var(--color-accent-strong)]"
     >
       ← {backLabel}
     </Link>
@@ -38,20 +39,22 @@ export function DetailHeader({
           className="relative w-full mt-6.5 overflow-hidden"
           style={{ height: "clamp(280px, 45vh, 560px)" }}
         >
-          <Image src={coverUrl} alt={coverAlt || title} fill className="object-cover" priority />
+          <Image src={coverUrl} alt={coverAlt ?? ""} fill className="object-cover" priority />
           <div
             className="absolute inset-0"
             style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0) 100%)" }}
           />
           <div className="absolute inset-x-0 bottom-0 max-w-[1280px] mx-auto px-6 pb-8">
-            <span
-              className="inline-block font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white px-2.5 py-1 rounded-sm backdrop-blur-sm"
-              style={{ background: "rgba(255,255,255,0.15)" }}
-            >
-              {kicker}
-            </span>
+            {kicker && (
+              <span
+                className="inline-block font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white px-2.5 py-1 rounded-sm backdrop-blur-sm"
+                style={{ background: "rgba(255,255,255,0.15)" }}
+              >
+                {kicker}
+              </span>
+            )}
             <h1
-              className="font-[family-name:var(--font-display)] font-extrabold m-0 mt-3.5 text-white max-w-[820px]"
+              className={`font-[family-name:var(--font-display)] font-extrabold m-0 ${kicker ? "mt-3.5" : ""} text-white max-w-[820px]`}
               style={{ fontSize: "clamp(28px,4.6vw,54px)", lineHeight: 1.04, letterSpacing: "-1.5px" }}
             >
               {title}
@@ -89,11 +92,13 @@ export function DetailHeader({
       <div className="max-w-[1280px] mx-auto px-6 pt-5.5">{backLink}</div>
 
       <header className="max-w-[1280px] mx-auto px-6 pt-6.5 pb-2">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-strong)" }}>
-          {kicker}
-        </span>
+        {kicker && (
+          <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-strong)" }}>
+            {kicker}
+          </span>
+        )}
         <h1
-          className="font-[family-name:var(--font-display)] font-extrabold m-0 mt-3.5 mb-4 text-[var(--color-ink)] max-w-[820px]"
+          className={`font-[family-name:var(--font-display)] font-extrabold m-0 ${kicker ? "mt-3.5" : ""} mb-4 text-[var(--color-ink)] max-w-[820px]`}
           style={{ fontSize: "clamp(30px,4.6vw,54px)", lineHeight: 1.04, letterSpacing: "-1.5px" }}
         >
           {title}

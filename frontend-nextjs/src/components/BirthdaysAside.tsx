@@ -1,4 +1,5 @@
 import type { Aniversariante } from "@/src/types/strapi";
+import { portalToday } from "@/src/lib/date";
 import { initials, monthLabel } from "@/src/lib/format";
 
 function isToday(dataAniversario: string, today: Date): boolean {
@@ -7,25 +8,22 @@ function isToday(dataAniversario: string, today: Date): boolean {
 }
 
 export function BirthdaysAside({ birthdays }: { birthdays: Aniversariante[] }) {
-  const today = new Date();
+  const today = portalToday();
 
   return (
-    <div className="bg-[var(--color-ink)] text-white rounded-md p-5">
-      <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-soft)" }}>
-        Mural
-      </span>
-      <div className="border-b border-[var(--color-navy-border)] pb-3 mt-1.5 mb-4">
+    <div data-surface="dark" className="bg-[var(--color-ink)] text-white rounded-md p-5">
+      <div className="border-b border-[var(--color-navy-border)] pb-3 mb-4">
         <h2 className="font-[family-name:var(--font-display)] font-extrabold text-xl m-0" style={{ letterSpacing: "-0.5px" }}>
           Aniversariantes de {monthLabel(today)}
         </h2>
         {birthdays.length > 0 && (
-          <p className="text-xs text-[#a8adbb] mt-1.5 mb-0">
+          <p className="text-xs text-[var(--color-dark-muted)] mt-1.5 mb-0">
             {birthdays.length} {birthdays.length === 1 ? "colega celebra" : "colegas celebram"} neste mês.
           </p>
         )}
       </div>
       {birthdays.length === 0 ? (
-        <p className="text-sm text-[#8b90a0] m-0">Nenhum aniversariante neste mês.</p>
+        <p className="text-sm text-[var(--color-dark-dim)] m-0">Nenhum aniversariante neste mês.</p>
       ) : (
         <div className="relative">
           <div className="scroll-dark flex flex-col gap-2.5 max-h-[360px] overflow-y-auto pr-1.5">
@@ -41,13 +39,13 @@ export function BirthdaysAside({ birthdays }: { birthdays: Aniversariante[] }) {
                   </span>
                   <div className="min-w-0">
                     <div className="text-sm font-semibold leading-tight truncate">{b.nome}</div>
-                    {b.unidade && <div className="text-xs text-[#8b90a0] mt-0.5 truncate">{b.unidade}</div>}
+                    {b.unidade && <div className="text-xs text-[var(--color-dark-dim)] mt-0.5 truncate">{b.unidade}</div>}
                   </div>
                   <span className="ml-auto font-mono text-base font-semibold leading-none flex-none" style={{ color: "var(--color-accent-soft)" }}>
                     {day}
                   </span>
                   {isToday(b.dataAniversario, today) && (
-                    <span className="font-mono text-[9px] font-semibold tracking-[0.1em] uppercase bg-[var(--color-accent)] text-white px-1.5 py-1 rounded-[3px] flex-none">
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase bg-[var(--color-accent-strong)] text-white px-1.5 py-1 rounded-[3px] flex-none">
                       hoje
                     </span>
                   )}

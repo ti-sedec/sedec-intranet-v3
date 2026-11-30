@@ -23,16 +23,16 @@ export function QuickLinksAside({ links }: { links: LinkUtil[] }) {
             rel="noopener noreferrer"
             className="no-underline flex items-center gap-3 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[5px] px-3.5 py-3 text-[var(--color-ink)] hover:border-[var(--color-ink)]"
           >
-            <span className="font-mono text-[10px] font-semibold text-[var(--color-faint-2)] flex-none">
+            <span className="font-mono text-[11px] font-semibold text-[var(--color-faint-2)] flex-none">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="text-sm font-semibold min-w-0">{l.titulo}</span>
-            <span className="ml-auto text-[13px]" style={{ color: "var(--color-accent)" }}>↗</span>
+            <span aria-hidden="true" className="ml-auto text-[13px]" style={{ color: "var(--color-accent-strong)" }}>↗</span>
           </a>
         ))}
         <Link
           href="/links-uteis"
-          className="no-underline mt-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]"
+          className="no-underline inline-flex items-center min-h-11 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]"
           style={{ color: "var(--color-link)" }}
         >
           Todos os links →

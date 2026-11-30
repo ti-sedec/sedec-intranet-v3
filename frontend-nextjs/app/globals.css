@@ -10,8 +10,9 @@
   --color-ink-soft: #454b5a;
   --color-body: #2b3040;
   --color-muted: #5c6270;
-  --color-faint: #6b7080;
-  --color-faint-2: #8b8f9c;
+  /* Metadados em mono: ≥ 4,5:1 sobre o bege e sobre o branco (antes 4,49 e 2,9). */
+  --color-faint: #62677a;
+  --color-faint-2: #686d7c;
 
   --color-border: #e3ded4;
   --color-border-strong: #d9d4c9;
@@ -21,6 +22,15 @@
   --color-accent-strong: oklch(0.55 0.17 45);
   --color-accent-soft: oklch(0.75 0.14 45);
   --color-link: oklch(0.52 0.12 250);
+
+  /* Hover de itens de menu/botões neutros sobre o bege. */
+  --color-hover: #ebe7df;
+
+  /* Texto sobre fundo escuro (rodapé, mural): do mais forte ao mais discreto, todos ≥ 4,5:1 sobre --color-ink. */
+  --color-dark-text: #e6e8ee;
+  --color-dark-muted: #a8adbb;
+  --color-dark-faint: #9297a6;
+  --color-dark-dim: #8b90a0;
 
   --color-navy-panel: #1f2431;
   --color-navy-border: #2c3242;
@@ -33,6 +43,10 @@
 :root {
   --background: var(--color-bg);
   --foreground: var(--color-ink);
+
+  /* Anel de foco em duas camadas (traço + halo): legível sobre claro e sobre escuro. */
+  --focus-ring: var(--color-ink);
+  --focus-halo: #ffffff;
 }
 
 html, body {
@@ -56,18 +70,39 @@ body {
   }
 
   a:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus-halo);
+  }
+
+  /* Superfícies escuras (rodapé, mural): o anel inverte. */
+  [data-surface="dark"] {
+    --focus-ring: #ffffff;
+    --focus-halo: var(--color-ink);
   }
 
   button {
     font: inherit;
     cursor: pointer;
   }
+
+  /* Quebra de linha: títulos equilibrados, texto corrido sem palavra sozinha na última linha. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li, figcaption {
+    text-wrap: pretty;
+  }
 }
 
 ::selection {
-  background: var(--color-accent);
+  background: var(--color-accent-strong);
   color: #fff;
 }
 
@@ -92,4 +127,62 @@ body {
 
 .scroll-dark::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-accent);
+}
+
+/* Entrada ao rolar (componente Reveal): só onde o navegador sabe animar por rolagem. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Placeholder: o padrão do navegador (≈3,3:1) não alcança 4,5:1. */
+::placeholder {
+  color: var(--color-faint);
+  opacity: 1;
+}
+
+/* Galeria (Swiper): controles legíveis sobre qualquer foto, com área de toque de 44px. */
+.swiper .swiper-button-prev,
+.swiper .swiper-button-next {
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 4px;
+  color: #fff;
+  background: rgb(23 27 38 / 0.8);
+}
+
+.swiper .swiper-button-prev::after,
+.swiper .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.swiper .swiper-pagination-fraction {
+  width: auto;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(23 27 38 / 0.8);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
 }

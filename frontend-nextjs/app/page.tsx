@@ -5,12 +5,14 @@ import { ArticleCard } from "@/src/components/ArticleCard";
 import { BirthdaysSection } from "@/src/components/BirthdaysSection";
 import { QuickLinksAside } from "@/src/components/QuickLinksAside";
 import { WhatsAppGroupCard } from "@/src/components/WhatsAppGroupCard";
+import { portalToday } from "@/src/lib/date";
 import { LatestNewsSection } from "@/src/components/LatestNewsSection";
 import {
   fetchArticles,
   fetchAniversariantesDoMes,
   fetchLinksUteis,
   fetchGlobal,
+  orFallback,
 } from "@/src/lib/strapi";
 
 export const dynamic = "force-dynamic";
@@ -28,19 +30,23 @@ export default async function Home({
   const [{ data: articles }, birthdays, links, global] = await Promise.all([
     fetchArticles({ page: 1, pageSize: 4 }),
     fetchAniversariantesDoMes(),
-    fetchLinksUteis(),
+    // Atalhos laterais: se falharem, a notícia continua sendo entregue.
+    orFallback(fetchLinksUteis(), []),
     fetchGlobal(),
   ]);
 
-  const today = format(new Date(), "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR });
+  const today = format(portalToday(), "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR });
   const featured = articles[0];
   const secondary = articles.slice(1, 4);
+  // O feed "Últimas notícias" continua de onde o topo parou: nada que já
+  // apareceu em destaque pode se repetir logo abaixo.
+  const topIds = articles.map((a) => a.id);
 
   const { data: latest, meta: latestMeta } = featured
     ? await fetchArticles({
         page: currentPage,
         pageSize: LATEST_PAGE_SIZE,
-        excludeId: featured.id,
+        excludeIds: topIds,
       })
     : { data: [], meta: { pagination: { pageCount: 0 } } };
 
@@ -70,9 +76,9 @@ export default async function Home({
               <ArticleCard article={featured} variant="featured" />
 
               <div className="flex-[1_1_280px] min-w-0 flex flex-col gap-3.5">
-                <div className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-faint)] pb-2.5 border-b border-[var(--color-border-strong)]">
+                <h2 className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-faint)] pb-2.5 border-b border-[var(--color-border-strong)] m-0">
                   Em destaque
-                </div>
+                </h2>
                 {secondary.length === 0 ? (
                   <p className="text-sm text-[var(--color-muted)] m-0">Nenhuma outra notícia publicada no momento.</p>
                 ) : (
@@ -104,26 +110,26 @@ export default async function Home({
                 initialPage={currentPage}
                 initialPageCount={latestMeta.pagination.pageCount}
                 pageSize={LATEST_PAGE_SIZE}
-                excludeId={featured.id}
+                excludeIds={topIds}
               />
             </div>
 
             <aside className="flex-[1_1_280px] min-w-0 flex flex-col gap-8">
               <QuickLinksAside links={links} />
 
-              <div className="group rounded-md p-6 text-white bg-[var(--color-accent)] transition-[background-color,box-shadow] duration-500 ease-out hover:bg-[var(--color-ink)] hover:shadow-[0_10px_28px_-14px_oklch(0.55_0.17_45_/_0.45)]">
-                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase opacity-85">
+              <div className="group rounded-md p-6 text-white bg-[var(--color-accent-strong)] transition-[background-color,box-shadow] duration-500 ease-out hover:bg-[var(--color-ink)] hover:shadow-[0_10px_28px_-14px_oklch(0.55_0.17_45_/_0.45)]">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
                   Base de conhecimento
                 </span>
                 <h3 className="font-[family-name:var(--font-display)] font-bold text-xl leading-snug tracking-[-0.5px] mt-2.5 mb-2.5">
                   Tutoriais dos sistemas internos
                 </h3>
-                <p className="text-sm leading-relaxed opacity-90 mt-0 mb-4">
+                <p className="text-sm leading-relaxed mt-0 mb-4">
                   Passo a passo de requisições, plantões e emissão de relatórios.
                 </p>
                 <Link
                   href="/tutoriais"
-                  className="no-underline inline-block bg-[var(--color-ink)] text-white rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-500 ease-out group-hover:bg-[var(--color-accent)]"
+                  className="no-underline inline-block bg-[var(--color-ink)] text-white rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-500 ease-out group-hover:bg-[var(--color-accent-strong)]"
                 >
                   Abrir central de ajuda
                 </Link>

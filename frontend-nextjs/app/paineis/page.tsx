@@ -18,7 +18,6 @@ export default async function PaineisPage() {
 
       <section className="max-w-[1280px] mx-auto w-full px-6 pt-11 pb-18 flex-1">
         <PageHeading
-          kicker="Informações"
           title="Painéis"
           dek="Painéis de acompanhamento e indicadores dos setores da Secretaria."
         />
