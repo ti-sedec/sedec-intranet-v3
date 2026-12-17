@@ -170,6 +170,8 @@ docker compose --env-file .env.prod down
 > Há também suporte a um ambiente de homologação seguindo o mesmo padrão, com um `.env.hml`:
 > `docker compose --env-file .env.hml build && docker compose --env-file .env.hml up -d`
 
+> **Certificado HTTPS:** no Coolify, o certificado é emitido pelo Traefik via Let's Encrypt (desafio DNS-01 com delegação CNAME para a Cloudflare). Como funciona, o incidente de 16/12/2026 e o passo a passo para resolver uma nova falha de renovação estão em [docs/certificado-https.md](docs/certificado-https.md).
+
 ---
 
 ## 6. Comandos úteis
